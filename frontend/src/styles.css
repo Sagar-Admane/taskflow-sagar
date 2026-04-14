@@ -1,0 +1,273 @@
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: #111111;
+  --surface-strong: #1a1a1a;
+  --surface-muted: #161616;
+  --text: #f5f5f5;
+  --muted: #b3b3b3;
+  --accent: #ffffff;
+  --accent-2: #f5f5f5;
+  --accent-3: #d9d9d9;
+  --highlight: #ffffff;
+  --cta: #ffffff;
+  --danger: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.app-header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface-strong);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(2rem, 2.8vw, 3rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.3em;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--highlight);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--muted);
+}
+
+.auth-grid,
+.content-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.auth-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.content-grid {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 1.75rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.glass-card-alt {
+  background: var(--surface-strong);
+}
+
+.wide-card {
+  grid-column: 1 / -1;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  display: grid;
+  gap: 0.5rem;
+  color: var(--muted);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  padding: 0.95rem 1rem;
+  outline: none;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: rgba(222,0,255,0.55);
+  box-shadow: 0 0 0 4px rgba(222,0,255,0.12);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 999px;
+  padding: 0.95rem 1.5rem;
+  cursor: pointer;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  color: #000000;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(255, 255, 255, 0.08);
+}
+
+.button-secondary {
+  color: #ffffff;
+  background: #1f1f1f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.button-tertiary {
+  color: #000000;
+  background: #ffffff;
+}
+
+.notification {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.notification-error {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.notification-success {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.project-list,
+.task-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-card,
+.task-card {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 1.35rem;
+  background: rgba(22, 9, 54, 0.9);
+}
+
+.project-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.task-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.task-chip {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.task-fields {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.task-fields label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 1.4rem 0;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.panel-heading h3 {
+  margin: 0;
+}
+
+.project-detail-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr auto;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .content-grid,
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}

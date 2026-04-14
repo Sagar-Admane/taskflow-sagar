@@ -1,0 +1,16 @@
+-- DropForeignKey
+ALTER TABLE "Task" DROP CONSTRAINT "Task_assignee_id_fkey";
+
+-- AlterTable
+ALTER TABLE "Project" ALTER COLUMN "created_at" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "Task" ALTER COLUMN "status" SET DEFAULT 'TODO',
+ALTER COLUMN "priority" SET DEFAULT 'MEDIUM',
+ALTER COLUMN "created_at" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "created_at" SET DEFAULT CURRENT_TIMESTAMP;
+
+-- AddForeignKey
+ALTER TABLE "Task" ADD CONSTRAINT "Task_assignee_id_fkey" FOREIGN KEY ("assignee_id") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
